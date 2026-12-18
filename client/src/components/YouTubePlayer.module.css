@@ -1,0 +1,137 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #111318;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.playerMount {
+  width: 100%;
+  height: 100%;
+}
+
+.playerMount iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  color: #c5cad3;
+  font-size: 0.95rem;
+  background-color: #111318;
+}
+
+.viewerShield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+}
+
+.unlockOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: rgba(17, 19, 24, 0.76);
+  color: #ffffff;
+}
+
+.unlockTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.unlockHint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #d1d5db;
+  max-width: 24rem;
+}
+
+.unlockButton {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.925rem;
+}
+
+.unlockButton:hover {
+  background-color: var(--accent-hover);
+}
+
+.controlsBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.playButton {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 4.5rem;
+}
+
+.playButton:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.seekSlider {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.timeReadout {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  min-width: 5.5rem;
+  text-align: right;
+}
+
+.readOnlyTag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background-color: var(--surface-muted);
+  white-space: nowrap;
+}
