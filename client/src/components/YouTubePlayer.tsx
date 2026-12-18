@@ -209,6 +209,24 @@ export function YouTubePlayer({
   );
 
   useEffect(() => {
+    return () => {
+      if (clearGuardTimerRef.current !== null) {
+        window.clearTimeout(clearGuardTimerRef.current);
+      }
+      if (playerRef.current) {
+        playerRef.current.destroy();
+        playerRef.current = null;
+        isPlayerReadyRef.current = false;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const initialVideoId = syncState.videoId;
+    if (!initialVideoId || playerRef.current) {
+      return;
+    }
+
     let cancelled = false;
 
     loadYouTubeIframeApi().then((YT) => {
@@ -216,11 +234,10 @@ export function YouTubePlayer({
         return;
       }
 
-      const initialState = syncStateRef.current;
       playerRef.current = new YT.Player(mountRef.current, {
         width: '100%',
         height: '100%',
-        videoId: initialState.videoId ?? undefined,
+        videoId: initialVideoId,
         playerVars: {
           controls: 1,
           rel: 0,
@@ -230,9 +247,7 @@ export function YouTubePlayer({
         events: {
           onReady: () => {
             isPlayerReadyRef.current = true;
-            if (initialState.videoId) {
-              loadedVideoIdRef.current = initialState.videoId;
-            }
+            loadedVideoIdRef.current = initialVideoId;
             applySyncState(syncStateRef.current, syncReceivedAtRef.current);
           },
           onStateChange: (event) => {
@@ -293,16 +308,8 @@ export function YouTubePlayer({
 
     return () => {
       cancelled = true;
-      if (clearGuardTimerRef.current !== null) {
-        window.clearTimeout(clearGuardTimerRef.current);
-      }
-      if (playerRef.current) {
-        playerRef.current.destroy();
-        playerRef.current = null;
-        isPlayerReadyRef.current = false;
-      }
     };
-  }, [applySyncState, getTargetTime]);
+  }, [syncState.videoId, applySyncState, getTargetTime]);
 
   useEffect(() => {
     applySyncState(syncState, syncReceivedAt);
